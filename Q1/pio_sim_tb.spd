@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simPackage>
+ <file
+   path="pio_sim/testbench/pio_sim_tb/simulation/submodules/pio_sim_pio_0.vhd"
+   type="VHDL"
+   library="pio_0" />
+ <file
+   path="pio_sim/testbench/pio_sim_tb/simulation/submodules/altera_avalon_reset_source.vhd"
+   type="VHDL"
+   library="pio_sim_inst_pio_0_reset_bfm" />
+ <file
+   path="pio_sim/testbench/pio_sim_tb/simulation/submodules/altera_avalon_clock_source.vhd"
+   type="VHDL"
+   library="pio_sim_inst_pio_0_clk_bfm" />
+ <file
+   path="pio_sim/testbench/pio_sim_tb/simulation/submodules/pio_sim.vhd"
+   type="VHDL"
+   library="pio_sim_inst" />
+ <file
+   path="pio_sim/testbench/pio_sim_tb/simulation/pio_sim_tb.vhd"
+   type="VHDL" />
+ <topLevel name="pio_sim_tb" />
+ <deviceFamily name="cyclonev" />
+</simPackage>

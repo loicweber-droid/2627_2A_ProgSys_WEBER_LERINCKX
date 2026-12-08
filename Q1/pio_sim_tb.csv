@@ -1,0 +1,24 @@
+# system info pio_sim_tb on 2026.11.12.10:49:32
+system_info:
+name,value
+DEVICE,5CEBA2F17A7
+DEVICE_FAMILY,Cyclone V
+GENERATION_ID,1794476971
+#
+#
+# Files generated for pio_sim_tb on 2026.11.12.10:49:32
+files:
+filepath,kind,attributes,module,is_top
+pio_sim/testbench/pio_sim_tb/simulation/pio_sim_tb.vhd,VHDL,,pio_sim_tb,true
+pio_sim/testbench/pio_sim_tb/simulation/submodules/pio_sim.vhd,VHDL,,pio_sim,false
+pio_sim/testbench/pio_sim_tb/simulation/submodules/altera_avalon_clock_source.vhd,VHDL,,altera_avalon_clock_source,false
+pio_sim/testbench/pio_sim_tb/simulation/submodules/altera_avalon_reset_source.vhd,VHDL,,altera_avalon_reset_source,false
+pio_sim/testbench/pio_sim_tb/simulation/submodules/pio_sim_pio_0.vhd,VHDL,,pio_sim_pio_0,false
+#
+# Map from instance-path to kind of module
+instances:
+instancePath,module
+pio_sim_tb.pio_sim_inst,pio_sim
+pio_sim_tb.pio_sim_inst.pio_0,pio_sim_pio_0
+pio_sim_tb.pio_sim_inst_pio_0_clk_bfm,altera_avalon_clock_source
+pio_sim_tb.pio_sim_inst_pio_0_reset_bfm,altera_avalon_reset_source
