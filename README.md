@@ -31,3 +31,79 @@ int main(){
 Et on obtient alors le résultat suivant dans la console :
 
 ![Résultat du programme dans la console](Q1/Images/Figure1.png)
+
+On a donc bien le résultat attendu.
+
+### ***Q2.***
+
+On écrit la fonction suivante pour :
+- Lire la commande
+- Executer la commande
+- Revenir au prompt
+
+```c
+void command_to_execute(char *command){
+    pid_t pid = fork();
+    int status;
+
+    if (pid == -1){ // error the clone wasn't created
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
+    else if (pid == 0){ // the child
+        execlp(command, command, (char *)NULL);
+        perror("execlp");
+        exit(EXIT_FAILURE);
+    }
+
+    else { // the parent
+        if (wait(&status) == -1){
+            perror("wait");
+            exit(EXIT_FAILURE);
+        }
+    }
+}
+```
+Dans la fonction on commence par faire un fork, on vérifie ensuite si le fils a bien été crée. 
+Ensuite si le pid est celui du fils, le code arrête ce qu'il fait pour exécuter la commande donnée en éntrée. 
+Sinon on attend.
+
+Ensuite dans le main :
+On attend en boucle que quelqu'un écrive et appuie sur entrée. 
+Si ça se porduit, on enlève l'entrée de la chaîne de caractères et on execute la fonction précédente avec le reste de la chaine de caractère.
+
+```c
+int main(void) {
+    char welcome_msg[] = "Bienvenue dans le Shell ENSEA. \n Pour quitter, tapez 'exit'. \n";
+    int n_welcome = strlen(welcome_msg);
+    char prompt[] = "enseash %";
+    int n_prompt = strlen(prompt);
+
+    int n_buffer = 128;
+    char buffer[n_buffer];
+
+    write(STDOUT_FILENO, welcome_msg, n_welcome);
+
+    while(1){
+        write(STDOUT_FILENO, prompt, n_prompt);
+        ssize_t n_read_message = read(STDIN_FILENO, buffer, n_buffer);
+
+        if (n_read_message <=0){ // if =0 the shell closes, if =-1 then error
+            break;
+        }
+
+        buffer[n_read_message -1] = '\0'; //replace the 'enter' ='\n' with '\0'
+
+        if (strlen(buffer)>0){ // ignore just Enter command
+            command_to_execute(buffer);
+        }
+    }
+    return 0;
+}
+```
+On obtient alors le résultat suivant dans la console :
+
+![Résultat du programme dans la console](Q2/Images/Figure2.png)
+
+On a donc bien le résultat attendu.

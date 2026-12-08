@@ -1,0 +1,59 @@
+#include <unistd.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+
+
+void command_to_execute(char *command){
+    pid_t pid = fork();
+    int status;
+
+    if (pid == -1){ // error the clone wasn't created
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
+    else if (pid == 0){ // the child
+        execlp(command, command, (char *)NULL);
+        perror("execlp");
+        exit(EXIT_FAILURE);
+    }
+
+    else { // the parent
+        if (wait(&status) == -1){
+            perror("wait");
+            exit(EXIT_FAILURE);
+        }
+    }
+}
+
+int main(void) {
+    char welcome_msg[] = "Bienvenue dans le Shell ENSEA. \n Pour quitter, tapez 'exit'. \n";
+    int n_welcome = strlen(welcome_msg);
+    char prompt[] = "enseash %";
+    int n_prompt = strlen(prompt);
+
+    int n_buffer = 128;
+    char buffer[n_buffer];
+
+    write(STDOUT_FILENO, welcome_msg, n_welcome);
+
+    while(1){
+        write(STDOUT_FILENO, prompt, n_prompt);
+        ssize_t n_read_message = read(STDIN_FILENO, buffer, n_buffer);
+
+        if (n_read_message <=0){ // if =0 the shell closes, if =-1 then error
+            break;
+        }
+
+        buffer[n_read_message -1] = '\0'; //replace the 'enter' ='\n' with '\0'
+
+        if (strlen(buffer)>0){ // ignore just Enter command
+            command_to_execute(buffer);
+        }
+    }
+    return 0;
+}
+
