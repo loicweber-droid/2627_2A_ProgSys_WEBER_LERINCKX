@@ -34,6 +34,7 @@ Et on obtient alors le résultat suivant dans la console :
 
 On a donc bien le résultat attendu.
 
+---
 ### ***Q2.***
 
 On écrit la fonction suivante pour :
@@ -108,6 +109,7 @@ On obtient alors le résultat suivant dans la console :
 
 On a donc bien le résultat attendu.
 
+---
 ### ***Q3.***
 
 On ajoute la commande suivante dans le main :
@@ -136,6 +138,7 @@ Et on a alors le résultat suivant dans la console :
 
 ![Résultat du programme dans la console](Q3/Images/Figure3.png)
 
+---
 ### ***Q4.***
 
 Pour cette quesiton on va utiliser différentes macros dont la documentation a été trouvé en ligne.
@@ -183,7 +186,17 @@ Et on obtient alors le résultat suivant dans la console :
 
 ![Résultat du programme dans la console](Q4/Images/Figure4.png)
 
+---
+### ***Q5.***
 
+Pour cette question il suffit de rajouter le temps dans les variables que l'on récupère avec le snprintf et on mesure le temps avant et après l'appel de fonction pour en faire la différence et avoir le temps d'exécution de la commande.
+
+Et on obtient alors le résultat suivant dans la console :
+
+![Résultat du programme dans la console](Q5/Images/Figure5.png)
+
+
+---
 ### ***Part de l'utilisation de l'IA***
 
 Dans ce TP, l'IA a été utilisée pour :
