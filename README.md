@@ -135,3 +135,11 @@ De même, en séparant le cas "<0" et "==0", on peut faire en sorte de sortir du
 Et on a alors le résultat suivant dans la console :
 
 ![Résultat du programme dans la console](Q3/Images/Figure3.png)
+
+
+### ***Part de l'utilisation de l'IA***
+
+Dans ce TP, l'IA a été utilisée pour :
+- Avoir des commandes de base d'écriture en fichier .md
+- Comprendre le fonctionnement des commandes présentées dans le cours
+- Avoir plus rapidement les commandes de base présentes dans le cours
