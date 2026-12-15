@@ -107,3 +107,31 @@ On obtient alors le résultat suivant dans la console :
 ![Résultat du programme dans la console](Q2/Images/Figure2.png)
 
 On a donc bien le résultat attendu.
+
+### ***Q3.***
+
+On ajoute la commande suivante dans le main :
+
+```c
+    if (strcmp(buffer, "exit")==0){
+        write(STDOUT_FILENO, bye_msg, n_bye);
+        break;
+    }
+```
+Elle nous permettra de sortir de la boucle while, autrement dit de sortir du shell, lorsque le buffer vaut "exit"
+
+De même, en séparant le cas "<0" et "==0", on peut faire en sorte de sortir du shell avec ctrl+D
+
+```c
+    if (n_read_message == 0){ // if =0, the shell closes
+        write(STDOUT_FILENO, bye_msg, n_bye);
+        break;
+    }
+
+    if (n_read_message <0){ // if =-1, then error
+        perror("read");
+    }
+```
+Et on a alors le résultat suivant dans la console :
+
+![Résultat du programme dans la console](Q3/Images/Figure3.png)

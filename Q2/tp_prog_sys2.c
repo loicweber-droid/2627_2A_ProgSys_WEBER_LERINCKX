@@ -48,7 +48,7 @@ int main(void) {
             break;
         }
 
-        buffer[n_read_message -1] = '\0'; //replace the 'enter' ='\n' with '\0'
+        buffer[n_read_message -1] = '\0'; // replace the 'enter' ='\n' with '\0'
 
         if (strlen(buffer)>0){ // ignore just Enter command
             command_to_execute(buffer);
