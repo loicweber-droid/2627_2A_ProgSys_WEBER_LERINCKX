@@ -136,10 +136,58 @@ Et on a alors le résultat suivant dans la console :
 
 ![Résultat du programme dans la console](Q3/Images/Figure3.png)
 
+### ***Q4.***
+
+Pour cette quesiton on va utiliser différentes macros dont la documentation a été trouvé en ligne.
+
+On commence par créer 3 nouvelles variables :
+- SIZE
+- status
+- has_status
+
+On change alors le code dans la boucle while :
+
+```c
+    if (!has_status){   // First message case
+            write(STDOUT_FILENO, prompt, n_prompt);
+        } else if (WIFEXITED(status)){  // If there was no error on the last command
+            char exit_message[SIZE];
+            int n = snprintf(exit_message, SIZE, "enseash  [exit:%d] %%", WEXITSTATUS(status));  // Modify the variable previously created to put a message in it and return the length of this message
+            if (n>0) {
+                write(STDOUT_FILENO, exit_message, (size_t)n);  // Write in the shell the message previously modified
+            }
+        } else if (WIFSIGNALED(status)){    // If there was an error on the last command
+            char exit_message[SIZE];
+            int n = snprintf(exit_message, SIZE, "enseash  [sign:%d] %%", WTERMSIG(status));
+            if (n>0) {
+                write(STDOUT_FILENO, exit_message, (size_t)n);
+            }
+        }
+```
+
+Ce code récupère des informations sur le message précédent pour les inclure dans celui qu'on est en train d'écrire.
+Pour cela on modifie une variable pour y mettre un message avec snprintf, ce message pourra alors contenir différents type d'éléments (int, string, etc...), ce qui n'est pas directement possible avec write.
+Une fois que la variable est modifiée on peut l'afficher dans la console avec write.
+Il suffit juste de distinguer les cas en fonction de si on avait une erreur ou non à la commande précédente.
+On modifie également la fonction "command_to_execute" pour qu'elle retourne un statut
+On donne également un statut au message en fin de boucle while
+
+```c
+        if (strlen(buffer)>0){ // ignore just Enter command
+            status = command_to_execute(buffer);
+            has_status = 1;     // The message now has a status
+        }
+```
+
+Et on obtient alors le résultat suivant dans la console :
+
+![Résultat du programme dans la console](Q4/Images/Figure4.png)
+
 
 ### ***Part de l'utilisation de l'IA***
 
 Dans ce TP, l'IA a été utilisée pour :
 - Avoir des commandes de base d'écriture en fichier .md
+- Aider à configurer le GitHub en début de TP
 - Comprendre le fonctionnement des commandes présentées dans le cours
 - Avoir plus rapidement les commandes de base présentes dans le cours
