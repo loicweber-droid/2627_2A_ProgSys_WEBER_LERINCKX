@@ -195,6 +195,69 @@ Et on obtient alors le résultat suivant dans la console :
 
 ![Résultat du programme dans la console](Q5/Images/Figure5.png)
 
+---
+### ***Q6.***
+
+On commence par changer notre fonction pour utiliser execlp au lieu de execvp et on fait en sorte qu'elle prenne des tableaux en arguments :
+
+```c
+int command_to_execute(char *command){
+    pid_t pid = fork();
+    int status;
+
+    if (pid == -1){ // error the clone wasn't created
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
+    else if (pid == 0){ // the child
+        execlp(command, command, (char *)NULL);
+        perror("execlp");
+        exit(EXIT_FAILURE);
+    }
+
+    else { // the parent
+        if (wait(&status) == -1){
+            perror("wait");
+            exit(EXIT_FAILURE);
+        }
+    }
+    return status;
+}
+```
+
+On modifie ensuite le message donné à la fonction pour être un tableau contenant chaque argument, qu'on séparera avec une boucle sur la chaîne de caractère qui détectera un changement d'argument à chaque \t.
+
+```c
+    if (strlen(buffer)>0){ // ignore just Enter command
+
+        char *args[MAX_ARGS];
+        int i = 0;
+        char *token = strtok(buffer, " \t");
+        while (token != NULL && i < MAX_ARGS - 1) {
+            args[i++] = token;
+            token = strtok(NULL, " \t");
+        }
+        args[i] = NULL; // Allows us to create a list of arguments for the call on the function
+
+        if (args[0] != NULL) { // Call on the function only if there isn't only spaces
+            struct timespec start, end;
+            clock_gettime(CLOCK_MONOTONIC, &start);
+
+            status = command_to_execute(args);
+            clock_gettime(CLOCK_MONOTONIC, &end);
+
+            time_passed_ms = (end.tv_sec - start.tv_sec) * 1000L +
+                                (end.tv_nsec - start.tv_nsec) / 1000000L;
+            has_status = 1;
+        }
+    }
+```
+
+Et on obtient alors le résultat suivant dans la console :
+
+![Résultat du programme dans la console](Q6/Images/Figure6.png)
+
 
 ---
 ### ***Part de l'utilisation de l'IA***
